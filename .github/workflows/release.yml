@@ -136,7 +136,7 @@ jobs:
           dpkg-deb --info "$main_deb" > "out/package-${{ matrix.target }}-info.txt"
           dpkg-deb --contents "$main_deb" > "out/package-${{ matrix.target }}-contents.txt"
           lintian --fail-on error "$main_deb" > "out/package-${{ matrix.target }}-lintian.txt" 2>&1
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.target }}
           path: out/*
@@ -190,7 +190,7 @@ jobs:
           Copy-Item $binary, LICENSE, README.md package/
           $archive = "le-harness-${{ needs.validate.outputs.tag }}-${{ matrix.target }}.zip"
           Compress-Archive -Path package/* -DestinationPath "out/$archive"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.target }}
           path: out/*
@@ -270,7 +270,7 @@ jobs:
             --tag "${{ needs.validate.outputs.tag }}" \
             --commit "${{ needs.validate.outputs.commit }}"
           (cd release && sha256sum --check SHA256SUMS)
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: release-bundle
           path: |
