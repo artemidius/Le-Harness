@@ -101,7 +101,7 @@ jobs:
             gpg --batch --verify "site/apt/dists/$suite/InRelease"
           done < <(find site/apt/dists -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort)
           cp docs/install/apt.html site/index.html
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
