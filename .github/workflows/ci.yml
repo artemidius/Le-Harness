@@ -88,7 +88,7 @@ jobs:
             apt-utils ca-certificates dpkg-dev git gnupg python3
           rm -rf /var/lib/apt/lists/*
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: debian-package-amd64
           path: packages
